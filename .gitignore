@@ -7,6 +7,16 @@ dist/
 .env
 .env.*
 
+# 설정 파일
+package.json
+package-lock.json
+vite.config.ts
+apps-in-toss.config.ts
+tsconfig.json
+tsconfig.app.json
+tsconfig.node.json
+eslint.config.js
+
 # 도구·작업용 파일
 .claude/
 .granite/

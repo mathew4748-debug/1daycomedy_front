@@ -68,23 +68,11 @@ src/
 
 메시지가 실제로 전송됐는지까지는 알 수 없어요.
 
-## 실행
+## 저장소 구성
 
-```bash
-npm install
-```
+소스 코드를 보여주기 위한 저장소예요. 설정 파일(`package.json`, Vite·앱인토스·ESLint 설정 등)과 환경 변수 파일은 넣지 않아서, 받아서 바로 설치하거나 실행할 수는 없어요.
 
-### 백엔드 없이 화면 확인
-
-`src/js/ui_test_mode.js`의 `UI_TEST_MODE_ENABLED`를 `true`로 바꾼 뒤 실행하고, `http://localhost:5173/?uitest=1`에 접속해요.
-
-```bash
-npm run dev
-```
-
-### 백엔드 연결
-
-루트에 `.env.stg`(개발)와 `.env.prod`(빌드)를 만들어요. 값은 저장소에 포함하지 않았어요.
+코드에서 사용하는 환경 변수는 아래와 같아요.
 
 | 변수 | 설명 |
 |---|---|
@@ -93,15 +81,3 @@ npm run dev
 | `VITE_API_PATH_QUIZ_HINT` | 힌트 조회 경로 |
 | `VITE_QUIZ_BANNER_AD_GROUP_ID` | 선택. 비워 두면 배너를 요청하지 않아요 |
 | `VITE_RESULT_BANNER_AD_GROUP_ID` | 선택. 비워 두면 배너를 요청하지 않아요 |
-
-## 빌드와 배포
-
-```bash
-npm run build
-```
-
-```bash
-npm run deploy
-```
-
-배포에는 [앱인토스 콘솔](https://apps-in-toss.toss.im/)에서 발급한 API 키가 필요해요.
