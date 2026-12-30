@@ -1,0 +1,952 @@
+/* 오늘의 개그 - TDS 무드의 스타일 */
+:root {
+  --brand: #ff8f1f;
+  --brand-tint: #ffe8cf;
+  --brand-bg: #fff4e6;
+  --grey900: #191f28;
+  --grey800: #333d4b;
+  --grey700: #4e5968;
+  --grey600: #6b7684;
+  --grey500: #8b95a1;
+  --grey400: #b0b8c1;
+  --grey200: #e5e8eb;
+  --grey100: #f2f4f6;
+  --red: #f04452;
+  --red-text: #b02b0f;
+  --green: #12b76a;
+  --green-bg: #e6f9f1;
+  --green-text: #0c8a5c;
+}
+
+/* 보너스 문제 화면 전용 블루 테마 - 브랜드 색상 변수를 이 화면 안에서만 덮어써요. */
+.theme-bonus {
+  --brand: #3182f6;
+  --brand-tint: #dbe9fe;
+  --brand-bg: #eaf2ff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* 구형 Edge */
+}
+
+*::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, 웹뷰 */
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family:
+    "Apple SD Gothic Neo", "Pretendard", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  background: #ffffff;
+  color: var(--grey900);
+}
+
+#app {
+  max-width: 480px;
+  margin: 0 auto;
+  height: 100dvh;
+  overflow-x: hidden;
+}
+
+.screen {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 24px 20px calc(20px + env(safe-area-inset-bottom));
+}
+
+.spacer {
+  flex: 1;
+}
+
+/* 퀴즈 화면은 스크롤은 되지만 스크롤바는 보이지 않게 해요(낮은 화면에서 맨 아래 배너까지 스크롤로 볼 수 있어요). */
+.screen-quiz {
+  overflow-y: auto;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none;
+}
+
+.screen-quiz::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Android 웹뷰 */
+}
+
+/* 이모지 대신 쓰는 SVG 아이콘 (icons.js) - 글줄 안에서 글자 높이에 맞춰 놓여요. */
+.ic {
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: -0.2em;
+}
+
+/* ---------- 공통 ---------- */
+
+.btn {
+  width: 100%;
+  border: none;
+  border-radius: 14px;
+  padding: 16px 0;
+  font-size: 17px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 0.1s ease, opacity 0.1s ease;
+}
+
+.btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.btn-primary {
+  background: var(--brand);
+  color: #ffffff;
+}
+
+.btn-weak {
+  background: var(--grey100);
+  color: var(--grey700);
+  margin-top: 8px;
+}
+
+.btn-narrow {
+  max-width: 200px;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.choice:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* ---------- 로딩 / 에러 화면 ---------- */
+
+.screen-center {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+}
+
+.loader {
+  width: 40px;
+  height: 40px;
+  border: 4px solid var(--grey100);
+  border-top-color: var(--brand);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.center-text {
+  font-size: 15px;
+  color: var(--grey600);
+}
+
+.center-emoji {
+  font-size: 48px;
+}
+
+.center-title {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--grey900);
+}
+
+.center-desc {
+  font-size: 14px;
+  color: var(--grey600);
+  margin-top: -8px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 100px;
+  padding: 6px 14px;
+  width: fit-content;
+}
+
+.chip-streak {
+  background: var(--brand-bg);
+  color: #d8532f;
+  margin: 0 auto 14px;
+}
+
+.stamp-done {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--brand);
+  border: 1.4px dashed var(--brand-tint);
+  border-radius: 100px;
+  padding: 6px 14px;
+  margin-top: 10px;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+.nav-label {
+  font-size: 14px;
+  color: var(--grey500);
+}
+
+/* ---------- 시작 화면 ---------- */
+
+.top {
+  padding-top: 8px;
+}
+
+.date {
+  font-size: 14px;
+  color: var(--grey500);
+}
+
+.title {
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1.3;
+  margin-top: 8px;
+  letter-spacing: -0.5px;
+}
+
+.subtitle {
+  font-size: 15px;
+  color: var(--grey600);
+  line-height: 1.5;
+  margin-top: 10px;
+}
+
+.hero {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-circle {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: var(--brand-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 64px;
+}
+
+.hero-bottom {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- 유형 선택 화면 ---------- */
+
+.heading {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.desc {
+  font-size: 15px;
+  color: var(--grey600);
+  margin-top: 8px;
+}
+
+.mode-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.mode-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 6px;
+  border: none;
+  background: var(--grey100);
+  border-radius: 20px;
+  padding: 22px 20px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+.mode-card:active {
+  transform: scale(0.98);
+}
+
+.mode-emoji {
+  font-size: 30px;
+}
+
+.mode-name {
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--grey900);
+}
+
+.mode-desc {
+  font-size: 14px;
+  color: var(--grey600);
+  line-height: 1.5;
+}
+
+.mode-tag {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffffff;
+  background: var(--brand);
+  border-radius: 100px;
+  padding: 5px 12px;
+}
+
+.mode-tag-grey {
+  background: var(--grey400);
+}
+
+/* ---------- 문제 화면 ---------- */
+
+.q-label {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--brand);
+}
+
+.question {
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: -0.5px;
+  margin-top: 6px;
+}
+
+.boxes {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 36px;
+  max-width: 100%;
+}
+
+.box {
+  flex: 0 1 56px;
+  min-width: 0;
+  aspect-ratio: 56 / 66;
+  border-radius: 14px;
+  background: var(--grey100);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--grey400);
+}
+
+.box-gap {
+  flex: 0 0 14px;
+}
+
+.box-revealed {
+  background: var(--brand-tint);
+  color: var(--brand);
+}
+
+.box-revealed-fail {
+  background: var(--grey200);
+  color: var(--grey700);
+}
+
+.box-typed {
+  background: var(--brand-tint);
+  color: var(--grey900);
+}
+
+.attempts {
+  text-align: center;
+  font-size: 13px;
+  color: var(--grey600);
+  margin-top: 18px;
+}
+
+.hint-btn {
+  border: none;
+  background: none;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--brand);
+  padding: 12px 0;
+  cursor: pointer;
+}
+
+.hint-done {
+  text-align: center;
+  font-size: 14px;
+  color: var(--grey500);
+  padding: 12px 0;
+}
+
+/* 문제 화면(타일 UI) 전용 - 힌트 버튼·타일·지우기/확인 버튼·배너 광고를 순서대로 화면 위쪽부터 쌓아요. */
+.tile-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.tile-actions .btn-primary {
+  flex: 1;
+}
+
+.btn-backspace {
+  width: auto;
+  flex: 0 0 auto;
+  padding: 16px 20px;
+  margin-top: 0;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.tile {
+  aspect-ratio: 1;
+  border: none;
+  border-radius: 14px;
+  background: var(--grey100);
+  font-size: 22px;
+  font-weight: 800;
+  font-family: inherit;
+  color: var(--grey900);
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.1s ease;
+}
+
+.tile:active {
+  transform: scale(0.95);
+  background: var(--brand-tint);
+}
+
+.tile-used {
+  background: var(--grey100);
+  color: var(--grey400);
+  opacity: 0.5;
+  cursor: default;
+}
+
+.tile-excluded {
+  background: var(--grey100);
+  color: var(--grey400);
+  opacity: 0.6;
+  cursor: default;
+}
+
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 32px;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: none;
+  background: var(--grey100);
+  border-radius: 14px;
+  padding: 16px 18px;
+  font-size: 16px;
+  font-weight: 600;
+  font-family: inherit;
+  color: var(--grey800);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.1s ease;
+}
+
+.choice:active {
+  transform: scale(0.98);
+  background: var(--brand-tint);
+}
+
+.choice-num {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: var(--grey500);
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ---------- 결과 화면 ---------- */
+
+/* 버튼은 하단 고정, 위 콘텐츠(문제별 결과 카드 등)만 세로 스크롤돼요. */
+.screen-result {
+  padding-bottom: 0;
+}
+
+.result-scroll {
+  flex: 1;
+  min-height: 0; /* flex 자식이 내용만큼 늘어나지 않고 스크롤되게 하는 핵심 값이에요. */
+  overflow-y: auto;
+  /* 스크롤 영역을 화면 끝까지 펼치고(.screen 좌우 패딩 상쇄) 안쪽 패딩으로 콘텐츠 폭은 그대로 둬요.
+     안에 있는 배너(.ad-banner)가 화면 너비 100%로 펼쳐질 수 있게 하기 위해서예요. */
+  margin: 0 -20px;
+  padding: 0 20px;
+}
+
+.result-actions {
+  flex-shrink: 0;
+  padding-top: 16px;
+  /* 하단 여백(20px + safe-area)은 바깥 .screen이 이미 줘요 - 여기서 또 더하면 두 번 쌓여서
+     Android처럼 safe-area 값이 큰 기기에서 공유 버튼 아래가 휑하게 비어 보여요. */
+  padding-bottom: 0;
+}
+
+.quiz-result-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.quiz-result-badge {
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 100px;
+  padding: 4px 10px;
+}
+
+.badge-ok {
+  background: var(--brand-tint);
+  color: var(--brand);
+}
+
+.badge-fail {
+  background: var(--grey200);
+  color: var(--grey600);
+}
+
+.card-question {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--grey800);
+  margin-top: 10px;
+}
+
+.bonus-card {
+  position: relative;
+  background: linear-gradient(165deg, var(--brand-bg), #ffffff);
+  border: 1.4px dashed var(--brand-tint);
+  border-radius: 18px;
+  padding: 20px 18px 18px;
+  margin-top: 20px;
+  text-align: center;
+}
+
+/* 공유가 확인돼 보너스가 열린 순간(Android 복귀 직후) 카드가 한 번 반짝여요. */
+@keyframes bonus-unlocked {
+  0%, 100% {
+    box-shadow: 0 0 0 0 transparent;
+    transform: scale(1);
+  }
+  35% {
+    box-shadow: 0 0 0 6px var(--brand-tint);
+    transform: scale(1.03);
+  }
+}
+
+.bonus-card.bonus-unlocked {
+  animation: bonus-unlocked 900ms ease-out 1;
+}
+
+.bonus-ribbon {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: var(--brand);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 18px 0 12px 0;
+}
+
+.bonus-gift {
+  font-size: 32px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.bonus-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--grey900);
+}
+
+.bonus-desc {
+  font-size: 13px;
+  color: var(--grey600);
+  margin-top: 4px;
+}
+
+.bonus-cta {
+  margin-top: 14px;
+  width: auto;
+  border: none;
+  border-radius: 12px;
+  padding: 10px 24px;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: inherit;
+  background: var(--brand);
+  color: #ffffff;
+  cursor: pointer;
+  transition: transform 0.1s ease, opacity 0.1s ease;
+}
+
+.bonus-cta:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.result-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 28px;
+}
+
+.result-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.result-icon-ok {
+  background: var(--brand);
+}
+
+.result-title {
+  font-size: 24px;
+  font-weight: 800;
+  margin-top: 14px;
+  letter-spacing: -0.5px;
+}
+
+.card {
+  background: var(--grey100);
+  border-radius: 16px;
+  padding: 18px 20px;
+  margin-top: 20px;
+}
+
+.card-label {
+  font-size: 12px;
+  color: var(--grey500);
+}
+
+.card-answer {
+  font-size: 20px;
+  font-weight: 800;
+  margin-top: 4px;
+}
+
+.card-explain {
+  font-size: 14px;
+  color: var(--grey600);
+  line-height: 1.5;
+  margin-top: 8px;
+}
+
+.card-streak {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--brand-bg);
+  margin-top: 10px;
+}
+
+.card-stats {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--grey600);
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--grey200);
+}
+
+.card-stats-fail {
+  color: var(--red-text);
+}
+
+.streak-icon {
+  font-size: 26px;
+}
+
+.streak-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #b02b0f;
+}
+
+.streak-desc {
+  font-size: 13px;
+  color: #d8532f;
+  margin-top: 2px;
+}
+
+/* 스트릭 0 - 중립 톤 */
+.streak-neutral {
+  background: var(--grey100);
+}
+.streak-neutral .streak-title {
+  color: var(--grey700);
+}
+.streak-neutral .streak-desc {
+  color: var(--grey500);
+}
+
+/* 스트릭 1 - 초록 톤 */
+.streak-start {
+  background: var(--green-bg);
+}
+.streak-start .streak-title,
+.streak-start .streak-desc {
+  color: var(--green-text);
+}
+
+/* ---------- 토스트 ---------- */
+
+/* TDS 하단 토스트(@toss/tds-mobile Toast, position="bottom")의 값을 그대로 따라가요:
+   배경 grey500, 흰 글자 t6(15px) semibold, 패딩 14px 20px, 한 줄이면 모서리 100px·여러 줄이면 20px,
+   화면 좌우 20px 안쪽(max-width), 하단 20px + 세이프 에어리어. */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  transform: translateX(-50%) translateY(10px);
+  width: max-content;
+  max-width: calc(100vw - 40px);
+  box-sizing: border-box;
+  background: #8b95a1;
+  color: #ffffff;
+  font-size: 15px;
+  line-height: 1.5;
+  font-weight: 600;
+  border-radius: 100px;
+  padding: 14px 20px;
+  word-break: break-all;
+  user-select: none;
+  opacity: 0;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  z-index: 100;
+}
+
+/* 두 줄 이상이 되면 TDS처럼 모서리를 20px로 줄여요(showToast가 부여). */
+.toast-multi {
+  border-radius: 20px;
+}
+
+.toast-show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* 배너 광고 컨테이너 - 앱인토스 SDK가 이 안에 실제 배너를 그려요.
+   공식 부착 가이드(WebView 배너)에 맞춰요: 컨테이너 폭은 화면 너비와 같아야 해서(100%) .screen의
+   좌우 패딩(20px)을 음수 마진으로 상쇄해 화면 끝까지 펼치고, 높이는 광고 소재와 줄바꿈에 따라
+   달라질 수 있어서 고정(height)/자르기(max-height, overflow:hidden) 없이 min-height만 둬요.
+   광고가 없으면(로컬 개발, 광고 그룹 ID 미설정, no-fill) 높이 0이라 빈 자리를 차지하지 않아요. */
+.ad-banner {
+  width: auto;
+  margin: 12px -20px 0;
+  flex-shrink: 0;
+}
+
+/* 실제로 배너가 붙었을 때만(ads.js가 부여) 회색 띠를 깔고 권장 높이(102px, SDK 3.0.5 이상)를
+   미리 확보해서 광고가 뜰 때 화면이 덜컥 밀리지 않게 해요. 광고(variant: card)는 이 띠 위의 흰 카드로
+   그려져서 흰 배경과 구분돼요. 띠의 위아래 여백은 padding으로, 광고 소재가 더 크면 그만큼 늘어나요.
+   (box-sizing: border-box라 min-height에 위아래 패딩 10px씩이 포함돼요: 102px + 20px) */
+.ad-banner-filled {
+  background: var(--grey100);
+  padding: 10px 0;
+  min-height: 122px;
+}
+
+/* ---------- 뒤로가기 종료 확인 팝업 ---------- */
+/* #app 트리 밖(document.body)에 붙는 오버레이라 어떤 화면에서도 항상 위에 뜰 수 있어요. */
+
+.exit-dialog-overlay {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(25, 31, 40, 0.5);
+  padding: 24px;
+  z-index: 200;
+}
+
+.exit-dialog-overlay.exit-dialog-open {
+  display: flex;
+}
+
+.exit-dialog {
+  width: 100%;
+  max-width: 320px;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 28px 20px 20px;
+}
+
+.exit-dialog-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--grey900);
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.exit-dialog-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.exit-dialog-btn {
+  flex: 1;
+  border: none;
+  border-radius: 14px;
+  padding: 14px 0;
+  font-size: 15px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 0.1s ease, opacity 0.1s ease;
+}
+
+.exit-dialog-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.exit-dialog-btn-cancel {
+  background: var(--grey100);
+  color: var(--grey700);
+}
+
+.exit-dialog-btn-confirm {
+  background: var(--brand);
+  color: #ffffff;
+}
+
+/* ---------- 정답/결과 이펙트 (effects.js) ---------- */
+
+/* 정답 글자 칸이 왼쪽부터 차례로(130ms 간격) 튀어 올라요. 햅틱·화면 흔들림은 없어요. */
+@keyframes box-pop {
+  0% {
+    transform: scale(1);
+    background: var(--grey100);
+    color: var(--grey400);
+  }
+  40% {
+    transform: scale(1.3) translateY(-8px);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.box-revealed.fx-pop {
+  animation: box-pop 340ms ease-out both;
+  animation-delay: calc(var(--i) * 130ms);
+}
+
+/* 오답이면 글자 칸이 한꺼번에 좌우로 흔들려요(error 햅틱과 같은 순간). */
+@keyframes box-shake {
+  0%, 100% { transform: translateX(0); }
+  15% { transform: translateX(-9px); }
+  30% { transform: translateX(9px); }
+  45% { transform: translateX(-7px); }
+  60% { transform: translateX(7px); }
+  75% { transform: translateX(-3px); }
+  90% { transform: translateX(3px); }
+}
+
+.box-revealed-fail.fx-wrong {
+  animation: box-shake 480ms ease-in-out;
+}
+
+/* 최종 결과 화면 컨페티 */
+.confetti-layer {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 150;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -14px;
+  width: 8px;
+  height: 12px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .box-revealed.fx-pop,
+  .box-revealed-fail.fx-wrong,
+  .bonus-card.bonus-unlocked {
+    animation: none;
+  }
+}

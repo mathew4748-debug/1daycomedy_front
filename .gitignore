@@ -1,0 +1,21 @@
+.DS_Store
+node_modules/
+dist/
+*.ait
+
+# 환경 변수
+.env
+.env.*
+
+# 도구·작업용 파일
+.claude/
+.granite/
+CLAUDE.md
+docs/
+mockup-two-row.html
+public/appsintoss-logo.png
+
+# 문제 콘텐츠와 수집 스크립트
+ajae_quiz*
+naver_ajae_quiz.py
+src/js/data.js
